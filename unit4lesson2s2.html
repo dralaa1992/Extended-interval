@@ -34,18 +34,92 @@
     <!-- responsive style -->
     <link href="css/responsive.css" rel="stylesheet" />
  <style>
-  
-    #countdown {
-      font-size: 48px;
-      font-weight: bold;
-      color: #1e88e5;
-      border: 2px dashed #1e88e5;
-      padding: 2px 40px;
-      border-radius: 10px;
-      background-color: #ffffff;
-      box-shadow: 0 0 2px rgba(0, 0, 0, 0);
-      text-align: center;
-    }
+    /* ✅ العداد */
+#countdown {
+  font-size: 32px;
+  font-weight: bold;
+  color: #ffffff;
+  background: linear-gradient(135deg, #e53935, #b71c1c);
+  padding: 15px 40px;
+  border-radius: 12px;
+  text-align: center;
+  display: inline-block;
+  box-shadow: 0 0 15px rgba(229, 57, 53, 0.7), 0 0 25px rgba(183, 28, 28, 0.6);
+  letter-spacing: 2px;
+  font-family: "Arial", sans-serif;
+  margin: 0px auto;
+  animation: glow 1.5s infinite alternate;
+}
+
+/* تأثير توهج */
+@keyframes glow {
+  from { box-shadow: 0 0 10px rgba(229, 57, 53, 0.6), 0 0 20px rgba(183, 28, 28, 0.5); }
+  to { box-shadow: 0 0 20px rgba(229, 57, 53, 0.9), 0 0 40px rgba(183, 28, 28, 0.7); }
+}
+
+/* ✅ السلايدر */
+.slider-container {
+  position: relative;
+  width: 80%;
+  max-width: 950px;
+  margin: 30px auto;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.25);
+  padding: 15px;
+}
+
+/* الكارت لكل شريحة */
+.slide {
+  display: none;
+  animation: fade 0.8s ease-in-out;
+}
+
+.slide.active {
+  display: block;
+}
+
+.slide img {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  transition: transform 0.4s ease;
+}
+
+.slide img:hover {
+  transform: scale(1.02);
+}
+
+/* تأثير التلاشي بين الصور */
+@keyframes fade {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+/* الأسهم */
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(30,30,30,0.6);
+  color: #fff;
+  border: none;
+  padding: 15px;
+  cursor: pointer;
+  border-radius: 50%;
+  font-size: 26px;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.prev:hover, .next:hover {
+  background: rgba(0,0,0,0.9);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
   </style>
   </head>
 
@@ -134,44 +208,74 @@
     </div>
     <!--END OF WRAPPER-->
     <!-- service section -->
-    <div class="cont">
-      <h2>
-        <span> محتوى الجلسة الثانية</span>
-      </h2>
-      <hr>
-    </div>
-<div id="countdown" style="font-size: 24px; font-weight: bold; color: darkred;">20:00</div>
- <div class="pdf-container">
-    <iframe src="files/m4l2ppt.pdf" frameborder="0"></iframe>
-  </div>
-<script>
-           var totalSeconds = 20 * 60; // 20 دقيقة
+    <div class="cont" style="text-align: center;">
+    <h2><span>محتوى الجلسة الثانية</span></h2>
+    <hr>
+    <!-- العداد -->
+    <div id="countdown">20:00</div>
+  </div><br>
 
+  <!-- السلايدر -->
+   <div class="slider-container">
+    <div class="slide active"><img src="m4l2p/Slide1.PNG" alt="صورة 1"></div>
+    <div class="slide"><img src="m4l2p/slide2.PNG" alt="صورة 4"></div>
+    <div class="slide"><img src="m4l2p/Slide3.PNG" alt="صورة 5"></div>
+    <div class="slide"><img src="m4l2p/Slide4.PNG" alt="صورة 6"></div>
+    <div class="slide"><img src="m4l2p/Slide5.PNG" alt="صورة 7"></div>
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+  </div>
+
+  <!-- سكربت -->
+<script>
+  // العداد
+  var totalSeconds = 20 * 60;
   function startCountdown() {
     var countdownDisplay = document.getElementById("countdown");
     var timer = setInterval(function () {
       var minutes = Math.floor(totalSeconds / 60);
       var seconds = totalSeconds % 60;
-
-      // عرض الوقت في التنسيق mm:ss
-      countdownDisplay.textContent = 
-        (minutes < 10 ? "0" + minutes : minutes) + ":" + 
+      countdownDisplay.textContent =
+        (minutes < 10 ? "0" + minutes : minutes) + ":" +
         (seconds < 10 ? "0" + seconds : seconds);
-
       totalSeconds--;
-
       if (totalSeconds < 0) {
         clearInterval(timer);
         countdownDisplay.textContent = "انتهى الوقت!";
-        // يمكنك هنا تنفيذ أي إجراء آخر بعد انتهاء الوقت
-        // مثل: alert("انتهى الوقت!") أو الانتقال لشريحة أخرى
       }
     }, 1000);
   }
-
-  // بدء العداد عند تحميل الصفحة
   window.onload = startCountdown;
-  </script>
+
+  // السلايدر
+   let slides = document.querySelectorAll(".slide");
+    let currentIndex = 0;
+    let nextBtn = document.querySelector(".next");
+    let prevBtn = document.querySelector(".prev");
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.remove("active");
+        if (i === index) slide.classList.add("active");
+      });
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % slides.length;
+      showSlide(currentIndex);
+    }
+
+    function prevSlide() {
+      currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+      showSlide(currentIndex);
+    }
+
+    nextBtn.addEventListener("click", nextSlide);
+    prevBtn.addEventListener("click", prevSlide);
+
+    // إظهار أول شريحة عند التحميل
+    showSlide(currentIndex);
+</script>
 
 
     <!-- footer section -->
